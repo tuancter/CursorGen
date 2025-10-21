@@ -50,33 +50,33 @@
         <tr>
           <th (click)="changeSortColumn('sku')" class="sortable">
             SKU
-            <span class="sort-icon">{{
-              sortColumn === 'sku' ? (sortDirection === 'asc' ? '▲' : '▼') : '↕'
-            }}</span>
+            <span class="sort-icon">
+              <fa-icon [icon]="sortColumn === 'sku' ? (sortDirection === 'asc' ? faSortUp : faSortDown) : faSort"></fa-icon>
+            </span>
           </th>
           <th (click)="changeSortColumn('name')" class="sortable">
             Tên sản phẩm
-            <span class="sort-icon">{{
-              sortColumn === 'name' ? (sortDirection === 'asc' ? '▲' : '▼') : '↕'
-            }}</span>
+            <span class="sort-icon">
+              <fa-icon [icon]="sortColumn === 'name' ? (sortDirection === 'asc' ? faSortUp : faSortDown) : faSort"></fa-icon>
+            </span>
           </th>
           <th (click)="changeSortColumn('cost')" class="sortable text-right">
             Giá vốn
-            <span class="sort-icon">{{
-              sortColumn === 'cost' ? (sortDirection === 'asc' ? '▲' : '▼') : '↕'
-            }}</span>
+            <span class="sort-icon">
+              <fa-icon [icon]="sortColumn === 'cost' ? (sortDirection === 'asc' ? faSortUp : faSortDown) : faSort"></fa-icon>
+            </span>
           </th>
           <th (click)="changeSortColumn('price')" class="sortable text-right">
             Giá bán
-            <span class="sort-icon">{{
-              sortColumn === 'price' ? (sortDirection === 'asc' ? '▲' : '▼') : '↕'
-            }}</span>
+            <span class="sort-icon">
+              <fa-icon [icon]="sortColumn === 'price' ? (sortDirection === 'asc' ? faSortUp : faSortDown) : faSort"></fa-icon>
+            </span>
           </th>
           <th (click)="changeSortColumn('stockQuantity')" class="sortable text-center">
             Tồn kho
-            <span class="sort-icon">{{
-              sortColumn === 'stockQuantity' ? (sortDirection === 'asc' ? '▲' : '▼') : '↕'
-            }}</span>
+            <span class="sort-icon">
+              <fa-icon [icon]="sortColumn === 'stockQuantity' ? (sortDirection === 'asc' ? faSortUp : faSortDown) : faSort"></fa-icon>
+            </span>
           </th>
           <th class="text-center">Trạng thái</th>
           <th class="text-right">Giá trị tồn</th>

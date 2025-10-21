@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { InventoryService } from './services/inventory.service';
 import { Product, InventoryReport } from './models/product.model';
-import { faPlus, faChartSimple, faFile, faFileArrowDown, faDownload, faMagnifyingGlass, faPenToSquare, faTrashCan, faXmark, faBox, faMoneyBill, faTriangleExclamation, faCircleXmark, faFileExport, faHurricane, faCoins } from '@fortawesome/free-solid-svg-icons';
+import { faPlus, faChartSimple, faFile, faFileArrowDown, faDownload, faMagnifyingGlass, faPenToSquare, faTrashCan, faXmark, faBox, faMoneyBill, faTriangleExclamation, faCircleXmark, faFileExport, faHurricane, faCoins, faSort, faSortUp, faSortDown } from '@fortawesome/free-solid-svg-icons';
 import { FaIconComponent } from "@fortawesome/angular-fontawesome";
 import { timer } from 'rxjs';
 
@@ -45,6 +45,9 @@ export class InventoryPageComponent implements OnInit {
   faFileExport = faFileExport;
   faCoins = faCoins;  
   faHurricane = faHurricane;
+  faSort = faSort;
+  faSortUp = faSortUp;
+  faSortDown = faSortDown;
 
   constructor(private inventoryService: InventoryService) {}
 
@@ -60,7 +63,7 @@ export class InventoryPageComponent implements OnInit {
     this.isLoading = true;
     setTimeout(() => {
       this.isLoading = !this.isLoading;
-    }, 1000);
+    }, 2500);
   }
 
   // Lọc sản phẩm theo từ khóa
@@ -160,7 +163,7 @@ export class InventoryPageComponent implements OnInit {
   // Xuất báo cáo (CSV)
   exportReport(): void {
     const csvContent = this.generateCSV();
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
     const link = document.createElement('a');
     const url = URL.createObjectURL(blob);
     link.setAttribute('href', url);
