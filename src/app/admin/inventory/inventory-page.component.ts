@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { InventoryService } from './services/inventory.service';
 import { Product, InventoryReport } from './models/product.model';
-import { faPlus, faChartSimple, faFile, faFileArrowDown, faDownload, faMagnifyingGlass, faPenToSquare, faTrashCan, faXmark, faBox, faMoneyBill, faTriangleExclamation, faCircleXmark, faFileExport, faHurricane, faCoins, faSort, faSortUp, faSortDown } from '@fortawesome/free-solid-svg-icons';
+import { faPlus, faChartSimple, faFile, faFileArrowDown, faDownload, faMagnifyingGlass, faPenToSquare, faTrashCan, faXmark, faBox, faMoneyBill, faTriangleExclamation, faCircleXmark, faFileExport, faHurricane, faCoins, faSort, faSortUp, faSortDown, faFilter } from '@fortawesome/free-solid-svg-icons';
 import { FaIconComponent } from "@fortawesome/angular-fontawesome";
 import { timer } from 'rxjs';
 
@@ -30,6 +30,14 @@ export class InventoryPageComponent implements OnInit {
   sortColumn: string = 'name';
   sortDirection: 'asc' | 'desc' = 'asc';
 
+  showStatusFilterModal: boolean = false;
+  statusFilters: { [key: string]: boolean } = {
+    'Còn hàng': true,
+    'Sắp hết': true,
+    'Hết hàng': true
+  };
+  statusOptions: string[] = Object.keys(this.statusFilters);
+
   faPlus = faPlus;
   faChartSimple = faChartSimple;
   faFileArrowDown = faFileArrowDown;
@@ -48,6 +56,7 @@ export class InventoryPageComponent implements OnInit {
   faSort = faSort;
   faSortUp = faSortUp;
   faSortDown = faSortDown;
+  faFilter = faFilter;
 
   constructor(private inventoryService: InventoryService) {}
 
@@ -68,16 +77,26 @@ export class InventoryPageComponent implements OnInit {
 
   // Lọc sản phẩm theo từ khóa
   filterProducts(): void {
-    if (!this.searchTerm.trim()) {
-      this.filteredProducts = [...this.products];
-    } else {
+    let productsToFilter = [...this.products];
+
+    // Lọc theo từ khóa
+    if (this.searchTerm.trim()) {
       const term = this.searchTerm.toLowerCase();
-      this.filteredProducts = this.products.filter(p =>
+      productsToFilter = productsToFilter.filter(p =>
         p.name.toLowerCase().includes(term) ||
         p.sku.toLowerCase().includes(term) ||
         p.shortDescription.toLowerCase().includes(term)
       );
     }
+
+    // Lọc theo trạng thái
+    const activeStatusFilters = this.statusOptions.filter(status => this.statusFilters[status]);
+    // Only filter if not all options are selected
+    if (activeStatusFilters.length > 0 && activeStatusFilters.length < this.statusOptions.length) {
+        productsToFilter = productsToFilter.filter(p => activeStatusFilters.includes(this.getStockStatus(p)));
+    }
+
+    this.filteredProducts = productsToFilter;
     this.sortProducts();
   }
 
@@ -107,6 +126,15 @@ export class InventoryPageComponent implements OnInit {
       this.sortDirection = 'asc';
     }
     this.sortProducts();
+  }
+
+  openStatusFilterModal(event: Event): void {
+    event.stopPropagation();
+    this.showStatusFilterModal = true;
+  }
+
+  closeStatusFilterModal(): void {
+    this.showStatusFilterModal = false;
   }
 
   // Mở modal thêm sản phẩm

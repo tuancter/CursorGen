@@ -8,7 +8,7 @@
 // Loading Overlay
 .loading-overlay {
   position: absolute;
-  top: 68px; // Approximate height of thead
+  top: 105px; // Approximate height of thead
   left: 0;
   right: 0;
   bottom: 0;
@@ -374,6 +374,10 @@
   &.report-modal {
     max-width: 900px;
   }
+
+  &.filter-modal {
+    max-width: 400px;
+  }
 }
 
 .modal-header {
@@ -563,5 +567,40 @@
   .category-count {
     color: #667eea;
     font-weight: 600;
+  }
+}
+
+.status-header {
+  position: relative;
+
+  .filter-btn {
+    margin-left: 8px;
+  }
+}
+
+// Filter Modal Specific Styles
+.filter-options-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.filter-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #667eea;
+    cursor: pointer;
+  }
+
+  label {
+    font-size: 16px;
+    color: #333;
+    cursor: pointer;
+    user-select: none;
   }
 }

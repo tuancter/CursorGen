@@ -78,7 +78,12 @@
               <fa-icon [icon]="sortColumn === 'stockQuantity' ? (sortDirection === 'asc' ? faSortUp : faSortDown) : faSort"></fa-icon>
             </span>
           </th>
-          <th class="text-center">Trạng thái</th>
+          <th class="text-center status-header">
+            Trạng thái
+            <button class="btn-icon filter-btn" (click)="openStatusFilterModal($event)">
+              <fa-icon [icon]="faFilter"></fa-icon>
+            </button>
+          </th>
           <th class="text-right">Giá trị tồn</th>
           <th class="text-center">Thao tác</th>
         </tr>
@@ -363,6 +368,29 @@
         <fa-icon [icon]="faFileExport"></fa-icon>
         Xuất CSV
       </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal lọc trạng thái -->
+<div class="modal-overlay" *ngIf="showStatusFilterModal" (click)="closeStatusFilterModal()">
+  <div class="modal-content filter-modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>Lọc theo trạng thái</h3>
+      <button class="btn-close" (click)="closeStatusFilterModal()">
+        <fa-icon [icon]="faXmark"></fa-icon>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="filter-options-container">
+        <div *ngFor="let status of statusOptions" class="filter-option">
+          <input type="checkbox" [id]="'status-modal-' + status" [(ngModel)]="statusFilters[status]" (ngModelChange)="filterProducts()">
+          <label [for]="'status-modal-' + status">{{ status }}</label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" (click)="closeStatusFilterModal()">Áp dụng</button>
     </div>
   </div>
 </div>
