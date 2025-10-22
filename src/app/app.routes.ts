@@ -6,7 +6,11 @@ export const routes: Routes = [
     path: 'admin',
     loadComponent: () => import('./admin/layout/admin-layout.component').then(m => m.AdminLayoutComponent),
     children: [
-      { path: '', pathMatch: 'full', redirectTo: 'users' },
+      { path: '', pathMatch: 'full', redirectTo: 'home' },
+      {
+        path: 'home',
+        loadComponent: () => import('./admin/home/home-page.component').then(m => m.HomePageComponent)
+      },
       {
         path: 'users',
         loadComponent: () => import('./admin/users/users-page.component').then(m => m.UsersPageComponent)
