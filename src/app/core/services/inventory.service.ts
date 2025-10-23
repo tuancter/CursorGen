@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { Product, InventoryReport } from '../models/product.model';
+import { Product, InventoryReport } from '../../admin/inventory/models/product.model';
 
 @Injectable({
   providedIn: 'root'
